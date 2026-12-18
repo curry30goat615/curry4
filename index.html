@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青禾鲜生 · 生鲜食品商城</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* 只补充几个 style.css 里没有的小元素，原 style.css 不做任何修改 */
+  .empty-cart{padding:14px 2px;margin:0;color:#93a29a;font-size:12px;line-height:1.8}
+  .cart-row p span{color:#93a29a}
+  .goods-picture span{font-size:88px;line-height:1}
+  .goods-tag{font-size:10px}
+  .summary small{color:#93a29a;font-size:11px;font-weight:normal}
+  .deal-on{background:#e6f5ea;color:#1f6a4b;font-weight:bold}
+  .hero-text b{color:#2a7a58}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="brand">青禾鲜生<small>FRESH MARKET · 学院路店</small></div>
+    <span class="top-note">🚚 满59元加6元配送 ｜ 满99元立减10元并免配送</span>
+    <a class="cart-link" href="#cart">🛒 购物车 <span id="cartCount">0</span> 件</a>
+  </header>
+
+  <!-- 主视觉 -->
+  <section class="hero">
+    <div>
+      <p class="eyebrow">FRESH · DAILY · LOCAL</p>
+      <h1>今天的菜，今早才摘</h1>
+      <p class="hero-text">
+        本店专属时间优惠：<b>11:00–12:30 立减5元</b>　<b>20:00–22:30 立减3元</b><br>
+        时钟读取你电脑的本地时间，一进入时段就自动抵扣。
+      </p>
+      <a class="hero-link" href="#goods">去挑今天的菜 →</a>
+    </div>
+    <div class="hero-icon">🧺</div>
+  </section>
+
+  <!-- 时钟 + 购物车 -->
+  <div class="clock-order-grid">
+
+    <section class="panel">
+      <h2>专属时间优惠</h2>
+      <div class="clock" id="clock">
+        <i class="num n12">12</i>
+        <i class="num n1">1</i>
+        <i class="num n2">2</i>
+        <i class="num n3">3</i>
+        <i class="num n4">4</i>
+        <i class="num n5">5</i>
+        <i class="num n6">6</i>
+        <i class="num n7">7</i>
+        <i class="num n8">8</i>
+        <i class="num n9">9</i>
+        <i class="num n10">10</i>
+        <i class="num n11">11</i>
+        <span class="hand hour" id="hourHand"></span>
+        <span class="hand minute" id="minuteHand"></span>
+        <span class="hand second" id="secondHand"></span>
+        <span class="pin"></span>
+      </div>
+      <div class="digital" id="digital">--:--:--</div>
+      <div class="date" id="dateText">正在读取本机时间…</div>
+      <div class="time-rule" id="timeRule">正在判断优惠时段…</div>
+    </section>
+
+    <section class="panel" id="cart">
+      <h2>我的购物车</h2>
+      <div class="cart-items" id="cartItems">
+        <p class="empty-cart">购物车还是空的，往下挑三样新鲜的吧 🥬</p>
+      </div>
+
+      <div class="summary">
+        <div><p>商品总额</p><b id="goodsTotal">¥0.00</b></div>
+        <div><p>配送费 <small id="shipHint"></small></p><b id="shipFee">¥0.00</b></div>
+        <div><p>金额优惠 <small id="amountHint"></small></p><b id="amountCut">-¥0.00</b></div>
+        <div><p>时间优惠 <small id="timeHint"></small></p><b id="timeCut">-¥0.00</b></div>
+        <div class="pay-total"><p>应付金额</p><b id="payTotal">¥0.00</b></div>
+      </div>
+
+      <button class="checkout-btn" id="checkoutBtn">去结算</button>
+      <p class="message" id="message"></p>
+    </section>
+
+  </div>
+
+  <!-- 商品 -->
+  <div class="goods-heading" id="goods">
+    <div>
+      <h2>今日鲜选</h2>
+      <p>三样当季好物，点「加入购物车」即可增加数量</p>
+    </div>
+    <p>🕒 优惠按本机时间自动判断</p>
+  </div>
+
+  <div class="goods-grid">
+
+    <article class="goods-card">
+      <div class="goods-picture"><i class="goods-tag">🌱 本地直采</i><span>🥬</span></div>
+      <h3>有机小油菜 300g</h3>
+      <p class="goods-desc">清晨采摘的本地净菜，叶片脆嫩带露水，冲洗干净就能下锅。</p>
+      <p class="goods-price">¥12.80</p>
+      <input type="button" value="加入购物车" data-add="0">
+    </article>
+
+    <article class="goods-card">
+      <div class="goods-picture"><i class="goods-tag">🐔 散养</i><span>🥚</span></div>
+      <h3>散养草鸡蛋 10枚</h3>
+      <p class="goods-desc">果园散养，蛋黄饱满橙亮，煎、炒、蒸蛋羹都够香。</p>
+      <p class="goods-price">¥19.90</p>
+      <input type="button" value="加入购物车" data-add="1">
+    </article>
+
+    <article class="goods-card">
+      <div class="goods-picture"><i class="goods-tag">❄️ 冷链</i><span>🥩</span></div>
+      <h3>谷饲原切牛肉卷 500g</h3>
+      <p class="goods-desc">谷饲180天，肥瘦均匀的原切薄卷，涮火锅、快炒都嫩。</p>
+      <p class="goods-price">¥45.00</p>
+      <input type="button" value="加入购物车" data-add="2">
+    </article>
+
+  </div>
+
+  <!-- 规则 -->
+  <section class="rules">
+    <h2>结算规则</h2>
+    <div class="rules-grid">
+      <div>
+        <b>① 不满 59 元</b>
+        <p>按原价结算，不收配送费，也没有满额优惠。</p>
+      </div>
+      <div>
+        <b>② 59 元 – 不满 99 元</b>
+        <p>商品总额上加收 6 元配送费。</p>
+      </div>
+      <div>
+        <b>③ 99 元及以上</b>
+        <p>立减 10 元，同时免收配送费。</p>
+      </div>
+    </div>
+    <p class="note">
+      最终应付金额 ＝ 商品总额 ＋ 配送费 － 金额优惠 － 时间优惠。<br>
+      时间优惠只在本机时间落入 <b>11:00–12:30</b>（减5元）或 <b>20:00–22:30</b>（减3元）时生效，与满额优惠可叠加；金额不足抵扣时最低按 0 元计。
+    </p>
+  </section>
+
+  <p class="footer">青禾鲜生 · 生鲜食品商城 · 上机作业 work4（学号末位 0）</p>
+
+</div>
+
+<script>
+/* ========== 1. 商品数据（学号末位 0 → 生鲜食品商城） ========== */
+var PRODUCTS = [
+  { name: '有机小油菜 300g',      price: 12.80, emoji: '🥬' },
+  { name: '散养草鸡蛋 10枚',      price: 19.90, emoji: '🥚' },
+  { name: '谷饲原切牛肉卷 500g',  price: 45.00, emoji: '🥩' }
+];
+
+/* ========== 2. 学号末位 0 的专属时间优惠（24小时制，左闭右开） ========== */
+var DEALS = [
+  { start: '11:00', end: '12:30', cut: 5 },
+  { start: '20:00', end: '22:30', cut: 3 }
+];
+
+var cart = [];              // 购物车：[{ id: 商品下标, qty: 数量 }]
+var lastDealKey = null;     // 上一次的时间优惠状态，用来避免每秒重绘购物车
+
+/* 把 "11:00" 这样的字符串换成当天的分钟数 */
+function toMinutes(text) {
+  var part = text.split(':');
+  return Number(part[0]) * 60 + Number(part[1]);
+}
+
+/* 判断此刻是否落在某个优惠时段里，返回该时段对象或 null */
+function getCurrentDeal(now) {
+  var minutes = now.getHours() * 60 + now.getMinutes();
+  for (var i = 0; i < DEALS.length; i++) {
+    var begin = toMinutes(DEALS[i].start);
+    var finish = toMinutes(DEALS[i].end);
+    if (minutes >= begin && minutes < finish) {
+      return DEALS[i];
+    }
+  }
+  return null;
+}
+
+/* 找距离现在最近的下一场优惠，用于提示文案 */
+function getNextDeal(now) {
+  var minutes = now.getHours() * 60 + now.getMinutes();
+  var nearest = null;
+  for (var i = 0; i < DEALS.length; i++) {
+    var gap = toMinutes(DEALS[i].start) - minutes;
+    if (gap <= 0) {
+      gap = gap + 24 * 60;    // 今天已过，就等明天这一场
+    }
+    if (nearest === null || gap < nearest.gap) {
+      nearest = { deal: DEALS[i], gap: gap };
+    }
+  }
+  return nearest;
+}
+
+function money(value) {
+  return '¥' + value.toFixed(2);
+}
+
+/* ========== 3. 金额计算 ========== */
+function calculate() {
+  var goodsTotal = 0;
+  for (var i = 0; i < cart.length; i++) {
+    goodsTotal = goodsTotal + PRODUCTS[cart[i].id].price * cart[i].qty;
+  }
+
+  // 统一金额规则：不满59原价；59–99加6元配送；99及以上减10元且免配送
+  var shipFee = 0;
+  var amountCut = 0;
+  if (goodsTotal >= 99) {
+    shipFee = 0;
+    amountCut = 10;
+  } else if (goodsTotal >= 59) {
+    shipFee = 6;
+    amountCut = 0;
+  } else {
+    shipFee = 0;
+    amountCut = 0;
+  }
+  // 购物车为空时，不该出现配送费
+  if (goodsTotal === 0) {
+    shipFee = 0;
+    amountCut = 0;
+  }
+
+  // 时间优惠：只有本机时间落在优惠时段、且购物车不为空时才抵扣
+  var deal = getCurrentDeal(new Date());
+  var timeCut = 0;
+  if (deal !== null && goodsTotal > 0) {
+    timeCut = deal.cut;
+  }
+
+  var payable = goodsTotal + shipFee - amountCut - timeCut;
+  if (payable < 0) {
+    payable = 0;
+  }
+
+  return {
+    goodsTotal: goodsTotal,
+    shipFee: shipFee,
+    amountCut: amountCut,
+    timeCut: timeCut,
+    payable: payable,
+    deal: deal
+  };
+}
+
+/* ========== 4. 渲染购物车与结算面板 ========== */
+function renderCart() {
+  var box = document.getElementById('cartItems');
+  var count = 0;
+  var html = '';
+
+  for (var i = 0; i < cart.length; i++) {
+    var item = cart[i];
+    var product = PRODUCTS[item.id];
+    count = count + item.qty;
+    html += '<div class="cart-row">'
+          +   '<p>' + product.emoji + ' ' + product.name + ' <span>× ' + item.qty + '</span></p>'
+          +   '<b>' + money(product.price * item.qty) + '</b>'
+          +   '<input type="button" value="移除" data-remove="' + item.id + '">'
+          + '</div>';
+  }
+
+  if (cart.length === 0) {
+    html = '<p class="empty-cart">购物车还是空的，往下挑三样新鲜的吧 🥬</p>';
+  }
+
+  box.innerHTML = html;
+  document.getElementById('cartCount').textContent = count;
+
+  var result = calculate();
+  document.getElementById('goodsTotal').textContent = money(result.goodsTotal);
+  document.getElementById('shipFee').textContent = money(result.shipFee);
+  document.getElementById('amountCut').textContent = '-' + money(result.amountCut);
+  document.getElementById('timeCut').textContent = '-' + money(result.timeCut);
+  document.getElementById('payTotal').textContent = money(result.payable);
+
+  document.getElementById('shipHint').textContent = result.shipFee > 0 ? '（满59元档）' : '（免收）';
+  document.getElementById('amountHint').textContent = result.amountCut > 0 ? '（满99元立减）' : '';
+  document.getElementById('timeHint').textContent = result.timeCut > 0
+    ? '（' + result.deal.start + '–' + result.deal.end + '）'
+    : '（当前无）';
+}
+
+/* ========== 5. 模拟时钟 + 时间优惠提示 ========== */
+function pad(number) {
+  return number < 10 ? '0' + number : String(number);
+}
+
+function updateClock() {
+  var now = new Date();
+  var second = now.getSeconds();
+  var minute = now.getMinutes();
+  var hour = now.getHours();
+
+  document.getElementById('secondHand').style.transform =
+    'translateX(-50%) rotate(' + second * 6 + 'deg)';
+  document.getElementById('minuteHand').style.transform =
+    'translateX(-50%) rotate(' + (minute * 6 + second * 0.1) + 'deg)';
+  document.getElementById('hourHand').style.transform =
+    'translateX(-50%) rotate(' + ((hour % 12) * 30 + minute * 0.5) + 'deg)';
+
+  document.getElementById('digital').textContent =
+    pad(hour) + ':' + pad(minute) + ':' + pad(second);
+
+  var week = ['日', '一', '二', '三', '四', '五', '六'];
+  document.getElementById('dateText').textContent =
+    now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日 星期' + week[now.getDay()];
+
+  // 优惠提示文案
+  var rule = document.getElementById('timeRule');
+  var deal = getCurrentDeal(now);
+  if (deal !== null) {
+    rule.textContent = '⏰ 正在优惠：' + deal.start + '–' + deal.end + ' 立减 ' + deal.cut + ' 元';
+    rule.className = 'time-rule deal-on';
+  } else {
+    var next = getNextDeal(now);
+    var hoursLeft = Math.floor(next.gap / 60);
+    var minsLeft = next.gap % 60;
+    rule.textContent = '下一场 ' + next.deal.start + '–' + next.deal.end + ' 减' + next.deal.cut + '元，还有 '
+      + (hoursLeft > 0 ? hoursLeft + ' 小时 ' : '') + minsLeft + ' 分钟';
+    rule.className = 'time-rule';
+  }
+
+  // 只有优惠状态变了才重绘，避免每秒刷新购物车
+  var key = (deal === null ? 'none' : deal.start + deal.cut);
+  if (key !== lastDealKey) {
+    lastDealKey = key;
+    renderCart();
+  }
+}
+
+/* ========== 6. 点击事件 ========== */
+document.addEventListener('click', function (event) {
+  var target = event.target;
+
+  // 加入购物车
+  if (target.dataset.add !== undefined) {
+    var id = Number(target.dataset.add);
+    var found = false;
+    for (var i = 0; i < cart.length; i++) {
+      if (cart[i].id === id) {
+        cart[i].qty = cart[i].qty + 1;
+        found = true;
+      }
+    }
+    if (found === false) {
+      cart.push({ id: id, qty: 1 });
+    }
+    renderCart();
+    document.getElementById('message').textContent =
+      '已加入：' + PRODUCTS[id].name;
+    return;
+  }
+
+  // 移除（数量减 1，减到 0 就从购物车删除）
+  if (target.dataset.remove !== undefined) {
+    var removeId = Number(target.dataset.remove);
+    for (var j = 0; j < cart.length; j++) {
+      if (cart[j].id === removeId) {
+        cart[j].qty = cart[j].qty - 1;
+        if (cart[j].qty <= 0) {
+          cart.splice(j, 1);
+        }
+        break;
+      }
+    }
+    renderCart();
+    document.getElementById('message').textContent = '已移除 1 件';
+    return;
+  }
+
+  // 结算
+  if (target.id === 'checkoutBtn') {
+    var result = calculate();
+    var msg = document.getElementById('message');
+    if (result.goodsTotal === 0) {
+      msg.textContent = '购物车是空的，先挑点新鲜的吧～';
+    } else {
+      msg.textContent = '结算成功：应付 ' + money(result.payable)
+        + '（商品 ' + money(result.goodsTotal)
+        + '，配送费 ' + money(result.shipFee)
+        + '，金额优惠 ' + money(result.amountCut)
+        + '，时间优惠 ' + money(result.timeCut) + '）· 演示页面，不会真实扣款';
+    }
+  }
+});
+
+/* ========== 7. 启动 ========== */
+renderCart();
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
